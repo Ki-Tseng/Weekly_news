@@ -129,6 +129,21 @@
     letter-spacing: 3px;
     text-align: right;
   }
+
+  .cover .ai-tag {
+    position: absolute;
+    top: 70px;
+    right: 90px;
+    font-size: 16px;
+    color: #8a7f6e;
+    letter-spacing: 2px;
+    font-weight: 500;
+  }
+
+  .cover .ai-tag::before {
+    content: "✦ ";
+    color: #C4593F;
+  }
   
   .cover .corner-mark .num {
     font-size: 60px;
@@ -215,12 +230,35 @@
     justify-content: space-between;
     align-items: center;
   }
-  
+
   .mm-1 .topic-tag {
     font-size: 24px;
     color: #1B4D5C;
     letter-spacing: 6px;
     font-weight: 500;
+  }
+
+  .mm-1 .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* AI 生成标志 */
+  .ai-badge-small {
+    font-size: 16px;
+    color: #8a7f6e;
+    letter-spacing: 2px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ai-badge-small::before {
+    content: "✦";
+    color: #C4593F;
+    font-size: 14px;
   }
   
   .mm-1 .main-title {
@@ -823,6 +861,7 @@
 
 <div class="card cover">
   <div class="card-inner">
+    <div class="ai-tag">AI 生成</div>
     <div class="corner-mark">
       EXPLAIN<br>
       <span class="num">AI</span>
@@ -839,7 +878,7 @@
       <div class="tagline">
         MiniMax 技术报告：AI 知道名字却<span class="colored">说不出来</span><br>
         <br>
-        Anthropic 团队：为什么<span class="colored">弃用 Markdown</span>？
+        AI 工程师讨论：为什么<span class="colored">弃用 Markdown</span>？
       </div>
       <div class="sub-tagline">
         大白话讲解
@@ -865,7 +904,10 @@
   <div class="card-inner">
     <div class="header">
       <div class="topic-tag">AI 拆解 · 01</div>
-      <div class="page-num"><strong>01</strong> / 02</div>
+      <div class="header-right">
+        <div class="ai-badge-small">AI 生成</div>
+        <div class="page-num"><strong>01</strong> / 02</div>
+      </div>
     </div>
 
     <div class="main-title">
@@ -903,7 +945,12 @@
 <!-- MiniMax Page 2 -->
 <div class="card mm-2">
   <div class="card-inner">
-    <div class="page-num"><strong>02</strong> / 02</div>
+    <div class="header" style="justify-content: flex-end;">
+      <div class="header-right">
+        <div class="ai-badge-small">AI 生成</div>
+        <div class="page-num"><strong>02</strong> / 02</div>
+      </div>
+    </div>
     <div class="accent-line"></div>
 
     <div class="title">
@@ -960,7 +1007,10 @@
   <div class="card-inner">
     <div class="header">
       <div class="topic-tag">AI 拆解 · 02</div>
-      <div class="page-num"><strong>01</strong> / 02</div>
+      <div class="header-right">
+        <div class="ai-badge-small">AI 生成</div>
+        <div class="page-num"><strong>01</strong> / 02</div>
+      </div>
     </div>
     
     <div class="main-title">
@@ -969,13 +1019,13 @@
     </div>
     
     <div class="subtitle">
-      5 月 8 日 Anthropic Claude Code 团队发文，<br>
-      在 X 上引爆了 15K+ 点赞。
+      最近有个 AI 公司的工程师讨论，<br>
+      在社交平台上引爆了 15K+ 点赞。
     </div>
     
     <div class="quote-block">
-      <div class="quote-text">"HTML 才是新的 Markdown。我已经停止写 Markdown 文件，全部改用 Claude 给我生成 HTML。"</div>
-      <div class="quote-source">— Thariq Shihipar / Anthropic Claude Code 团队</div>
+      <div class="quote-text">"HTML 才是新的 Markdown。我已经停止写 Markdown 文件，全部改用 AI 给我生成 HTML。"</div>
+      <div class="quote-source">— AI 工程师</div>
     </div>
     
     <div class="visual-compare">
@@ -989,13 +1039,13 @@
           <div class="md-render">
             <div class="md-h">## 模型评测</div>
             <hr class="md-hr">
-            <div class="md-row"><span>Claude</span><span>9.5  $$$</span></div>
-            <div class="md-row"><span>GPT-5</span><span>9.2  $$$</span></div>
-            <div class="md-row"><span>Gemini</span><span>8.7  $$</span></div>
-            <div class="md-row"><span>DeepSeek</span><span>8.4  $</span></div>
+            <div class="md-row"><span>模型 A</span><span>9.5  $$$</span></div>
+            <div class="md-row"><span>模型 B</span><span>9.2  $$$</span></div>
+            <div class="md-row"><span>模型 C</span><span>8.7  $$</span></div>
+            <div class="md-row"><span>模型 D</span><span>8.4  $</span></div>
             <hr class="md-hr">
-            <div><span class="md-bold">**最推荐**</span>: Claude</div>
-            <div><span class="md-bold">**最经济**</span>: DeepSeek</div>
+            <div><span class="md-bold">**最推荐**</span>: 模型 A</div>
+            <div><span class="md-bold">**最经济**</span>: 模型 D</div>
           </div>
         </div>
 
@@ -1009,22 +1059,22 @@
               <div class="chart-badge">实时</div>
             </div>
             <div class="bar-row best">
-              <span class="bar-name">Claude</span>
+              <span class="bar-name">模型 A</span>
               <div class="bar-bg"><div class="bar" style="width:95%">9.5</div></div>
               <div class="price price-high">$$$</div>
             </div>
             <div class="bar-row">
-              <span class="bar-name">GPT-5</span>
+              <span class="bar-name">模型 B</span>
               <div class="bar-bg"><div class="bar" style="width:92%">9.2</div></div>
               <div class="price price-high">$$$</div>
             </div>
             <div class="bar-row">
-              <span class="bar-name">Gemini</span>
+              <span class="bar-name">模型 C</span>
               <div class="bar-bg"><div class="bar" style="width:87%">8.7</div></div>
               <div class="price price-mid">$$</div>
             </div>
             <div class="bar-row">
-              <span class="bar-name">DeepSeek</span>
+              <span class="bar-name">模型 D</span>
               <div class="bar-bg"><div class="bar" style="width:84%">8.4</div></div>
               <div class="price price-low">$</div>
             </div>
@@ -1040,7 +1090,12 @@
 <!-- HTML Page 2 -->
 <div class="card html-2">
   <div class="card-inner">
-    <div class="page-num"><strong>02</strong> / 02</div>
+    <div class="header" style="justify-content: flex-end;">
+      <div class="header-right">
+        <div class="ai-badge-small">AI 生成</div>
+        <div class="page-num"><strong>02</strong> / 02</div>
+      </div>
+    </div>
     <div class="accent-line"></div>
     
     <div class="title">
@@ -1051,16 +1106,16 @@
     <div class="era-block">
       <div class="era-header">
         <div class="era-time">2023</div>
-        <div class="era-context">GPT-4 时代 · 上下文 8K</div>
+        <div class="era-context">大模型早期 · 上下文 8K</div>
       </div>
       <div class="era-line">Token 极度稀缺，每个字都贵</div>
       <div class="era-line choice">→ <strong>选 Markdown</strong>（极致省 Token）</div>
     </div>
-    
+
     <div class="era-block now">
       <div class="era-header">
         <div class="era-time now">2026</div>
-        <div class="era-context">Claude / Gemini · 上下文 1M</div>
+        <div class="era-context">主流模型 · 上下文 1M</div>
       </div>
       <div class="era-line">Token 不再是瓶颈</div>
       <div class="era-line choice">→ <strong>选 HTML</strong>（视觉/交互优势释放）</div>
