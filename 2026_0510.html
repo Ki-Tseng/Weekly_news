@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>小红书内容卡片 · 账号封面 + 两个 AI 选题</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background: #d8d8d2;
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  }
+  
+  .section-label {
+    max-width: 1080px;
+    margin: 40px auto 20px;
+    padding: 14px 24px;
+    background: #2a2a2a;
+    color: #f5f5f5;
+    font-size: 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  
+  .section-label:first-child { margin-top: 0; }
+  
+  .card {
+    width: 1080px;
+    height: 1440px;
+    background: #faf8f3;
+    margin: 0 auto 60px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  
+  .card-inner {
+    padding: 100px 90px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  
+  /* 通用元素 */
+  .page-num {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 26px;
+    color: #8a7f6e;
+    letter-spacing: 4px;
+  }
+  
+  .page-num strong {
+    color: #2a2a2a;
+    font-weight: 600;
+  }
+  
+  .accent-line {
+    width: 60px;
+    height: 4px;
+    background: #1B4D5C;
+    margin-top: 28px;
+  }
+  
+  .footer {
+    position: absolute;
+    bottom: 60px;
+    left: 90px;
+    right: 90px;
+    font-size: 22px;
+    color: #8a7f6e;
+    border-top: 1px solid #d8d2c4;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .helper {
+    max-width: 1080px;
+    margin: 0 auto 30px;
+    padding: 16px 24px;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #5a5a5a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  
+  /* ============================================ */
+  /* COVER · 账号封面 */
+  /* ============================================ */
+  .cover .card-inner {
+    background: 
+      radial-gradient(circle at 85% 15%, #ede4cc 0%, transparent 40%),
+      radial-gradient(circle at 15% 85%, #e8dcc1 0%, transparent 35%),
+      #faf8f3;
+    padding: 110px 90px;
+    justify-content: space-between;
+  }
+  
+  .cover .top {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  
+  .cover .brand-tag {
+    font-size: 24px;
+    color: #1B4D5C;
+    letter-spacing: 8px;
+    font-weight: 500;
+    border: 2px solid #1B4D5C;
+    padding: 10px 28px;
+    align-self: flex-start;
+    border-radius: 4px;
+  }
+  
+  .cover .corner-mark {
+    position: absolute;
+    top: 100px;
+    right: 90px;
+    font-family: "Georgia", serif;
+    font-size: 22px;
+    color: #8a7f6e;
+    letter-spacing: 3px;
+    text-align: right;
+  }
+  
+  .cover .corner-mark .num {
+    font-size: 60px;
+    color: #1B4D5C;
+    display: block;
+    margin-top: 12px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  
+  .cover .middle {
+    margin-top: 40px;
+  }
+  
+  .cover .main-title {
+    font-size: 100px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1a1a1a;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+  
+  .cover .main-title .colored {
+    color: #1B4D5C;
+  }
+  
+  .cover .underline {
+    width: 240px;
+    height: 6px;
+    background: #C4593F;
+    margin-bottom: 50px;
+  }
+  
+  .cover .tagline {
+    font-size: 38px;
+    color: #2a2a2a;
+    line-height: 1.55;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  
+  .cover .sub-tagline {
+    font-size: 26px;
+    color: #6b6357;
+    line-height: 1.7;
+    letter-spacing: 1px;
+  }
+  
+  .cover .bottom {
+    border-top: 2px solid #d8d2c4;
+    padding-top: 28px;
+  }
+  
+  .cover .scope-label {
+    font-size: 22px;
+    color: #8a7f6e;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+  }
+  
+  .cover .scope-list {
+    font-size: 28px;
+    color: #2a2a2a;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+  
+  .cover .scope-list .dot {
+    color: #C4593F;
+    margin: 0 12px;
+    font-weight: 700;
+  }
+  
+  /* ============================================ */
+  /* MiniMax · Page 1 */
+  /* ============================================ */
+  .mm-1 .card-inner {
+    padding-top: 90px;
+  }
+  
+  .mm-1 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .mm-1 .topic-tag {
+    font-size: 24px;
+    color: #1B4D5C;
+    letter-spacing: 6px;
+    font-weight: 500;
+  }
+  
+  .mm-1 .main-title {
+    font-size: 96px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1a1a1a;
+    margin-top: 70px;
+    letter-spacing: -2px;
+  }
+  
+  .mm-1 .main-title .colored {
+    color: #C4593F;
+  }
+  
+  .mm-1 .subtitle {
+    font-size: 30px;
+    color: #4a4a4a;
+    line-height: 1.6;
+    margin-top: 36px;
+    margin-bottom: 60px;
+  }
+  
+  .dialog-block {
+    background: #f0ece1;
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    border-radius: 6px;
+    border-left: 5px solid #1B4D5C;
+  }
+  
+  .dialog-block .role {
+    font-size: 22px;
+    color: #6b6357;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  
+  .dialog-block .text {
+    font-size: 32px;
+    line-height: 1.4;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+  
+  .dialog-block.ai {
+    background: #faf3ed;
+    border-left-color: #C4593F;
+  }
+  
+  .dialog-block.ai .text strong {
+    color: #C4593F;
+    font-weight: 700;
+  }
+  
+  .mm-1 .swipe-hint {
+    position: absolute;
+    bottom: 80px;
+    left: 90px;
+    right: 90px;
+    text-align: center;
+    font-size: 26px;
+    color: #1B4D5C;
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+  
+  /* ============================================ */
+  /* MiniMax · Page 2 */
+  /* ============================================ */
+  .mm-2 .title {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a1a1a;
+    margin-top: 50px;
+    margin-bottom: 36px;
+  }
+  
+  .mm-2 .title .colored {
+    color: #1B4D5C;
+  }
+  
+  .compare {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  
+  .compare-item {
+    flex: 1;
+    padding: 26px 24px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  
+  .compare-item.you {
+    background: #ece8da;
+  }
+  
+  .compare-item.actual {
+    background: #1B4D5C;
+    color: white;
+  }
+  
+  .compare-item .label {
+    font-size: 20px;
+    color: #6b6357;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  
+  .compare-item.actual .label {
+    color: #c4d6dc;
+  }
+  
+  .compare-item .content {
+    font-size: 44px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: 2px;
+  }
+  
+  .compare-item.actual .content {
+    color: white;
+  }
+  
+  .mechanism {
+    background: #f0ece1;
+    padding: 28px 32px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+  }
+  
+  .mechanism p {
+    font-size: 26px;
+    line-height: 1.65;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+  }
+  
+  .mechanism p:last-child { margin-bottom: 0; }
+  
+  .mechanism strong {
+    color: #C4593F;
+    font-weight: 700;
+  }
+  
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  
+  .stat-card {
+    flex: 1;
+    background: #faf3ed;
+    border: 2px solid #f0e0d4;
+    padding: 22px 16px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  
+  .stat-card .num {
+    font-family: "Georgia", serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #C4593F;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  
+  .stat-card .desc {
+    font-size: 18px;
+    color: #4a4a4a;
+    line-height: 1.4;
+  }
+  
+  .takeaway {
+    background: #1a1a1a;
+    color: #faf8f3;
+    padding: 36px 30px;
+    border-radius: 6px;
+    text-align: center;
+    margin-top: auto;
+  }
+  
+  .takeaway .label {
+    font-size: 22px;
+    color: #c4d6dc;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+  
+  .takeaway .core {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+  
+  .takeaway .neq {
+    color: #C4593F;
+    font-family: Georgia, serif;
+    margin: 0 14px;
+  }
+  
+  .takeaway .gloss {
+    font-size: 22px;
+    color: #c4b9a3;
+    line-height: 1.5;
+  }
+  
+  /* ============================================ */
+  /* HTML · Page 1 */
+  /* ============================================ */
+  .html-1 .card-inner {
+    padding-top: 90px;
+  }
+  
+  .html-1 .topic-tag {
+    font-size: 24px;
+    color: #1B4D5C;
+    letter-spacing: 6px;
+    font-weight: 500;
+  }
+  
+  .html-1 .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .html-1 .main-title {
+    font-size: 88px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1a1a1a;
+    margin-top: 70px;
+    letter-spacing: -2px;
+  }
+  
+  .html-1 .main-title .colored {
+    color: #1B4D5C;
+  }
+  
+  .html-1 .subtitle {
+    font-size: 28px;
+    color: #4a4a4a;
+    line-height: 1.6;
+    margin-top: 32px;
+    margin-bottom: 50px;
+  }
+  
+  .quote-block {
+    border-left: 5px solid #1B4D5C;
+    padding: 24px 30px;
+    background: #f0ece1;
+    margin-bottom: 28px;
+    border-radius: 0 6px 6px 0;
+  }
+  
+  .quote-block .quote-text {
+    font-size: 30px;
+    line-height: 1.55;
+    color: #1a1a1a;
+    font-weight: 500;
+    font-style: italic;
+  }
+  
+  .quote-block .quote-source {
+    font-size: 20px;
+    color: #6b6357;
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+  
+  /* 同一份数据 · 两种渲染 · 一目了然 */
+  .visual-compare {
+    background: #ede4cc;
+    padding: 22px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  .vc-prefix {
+    text-align: center;
+    font-size: 19px;
+    color: #6b6357;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  .vc-prefix strong {
+    color: #1B4D5C;
+    font-weight: 700;
+  }
+
+  .vc-flex {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .vc-side {
+    flex: 1;
+    background: #faf8f3;
+    border-radius: 6px;
+    padding: 22px 20px;
+    position: relative;
+  }
+
+  .vc-side.md {
+    background: #ece8da;
+  }
+
+  .vc-label {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .vc-side.md .vc-label { color: #8a7f6e; }
+  .vc-side.html .vc-label { color: #1B4D5C; }
+
+  .vc-sublabel {
+    font-size: 16px;
+    color: #8a7f6e;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+  }
+
+  /* —— MD 侧：只能给你纯文本 —— */
+  .md-render {
+    font-family: "SF Mono", Monaco, "Courier New", monospace;
+    font-size: 17px;
+    line-height: 2.0;
+    color: #4a4a4a;
+    background: #faf8f3;
+    padding: 18px 16px;
+    border-radius: 4px;
+  }
+
+  .md-render .md-h {
+    font-weight: 700;
+    color: #2a2a2a;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .md-render hr.md-hr {
+    border: 0;
+    border-top: 1px dashed #c4b9a3;
+    margin: 6px 0;
+  }
+
+  .md-render .md-row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .md-render .md-bold {
+    color: #2a2a2a;
+  }
+
+  /* —— HTML 侧：真正能渲染的视觉 —— */
+  .html-render {
+    background: #ffffff;
+    padding: 18px 16px;
+    border-radius: 4px;
+    border: 1px solid #ece8da;
+  }
+
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0ece1;
+  }
+
+  .chart-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .chart-badge {
+    background: #C4593F;
+    color: white;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 78px 1fr 48px;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2a2a2a;
+  }
+
+  .bar-row.best .bar-name {
+    color: #1B4D5C;
+    font-weight: 700;
+  }
+
+  .bar-row.best .bar-name::before {
+    content: "★ ";
+    color: #C4593F;
+    font-size: 14px;
+  }
+
+  .bar-bg {
+    height: 24px;
+    background: #f5f1e7;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4a90e2, #1B4D5C);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: Georgia, serif;
+  }
+
+  .bar-row.best .bar {
+    background: linear-gradient(90deg, #f0a500, #C4593F);
+  }
+
+  .price {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 0;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+  }
+
+  .price-high { background: #f5e1d6; color: #C4593F; }
+  .price-mid { background: #f0e6d4; color: #a0791e; }
+  .price-low { background: #d8ecda; color: #2e7d3e; }
+  
+  .html-1 .swipe-hint {
+    position: absolute;
+    bottom: 80px;
+    left: 90px;
+    right: 90px;
+    text-align: center;
+    font-size: 26px;
+    color: #1B4D5C;
+    font-weight: 500;
+    letter-spacing: 2px;
+  }
+  
+  /* ============================================ */
+  /* HTML · Page 2 */
+  /* ============================================ */
+  .html-2 .title {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a1a1a;
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+  
+  .html-2 .title .colored {
+    color: #1B4D5C;
+  }
+  
+  .era-block {
+    margin-bottom: 32px;
+    padding: 26px 30px;
+    background: #f0ece1;
+    border-radius: 6px;
+    border-left: 5px solid #c4b9a3;
+  }
+  
+  .era-block.now {
+    border-left-color: #1B4D5C;
+    background: #e8eef0;
+  }
+  
+  .era-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  
+  .era-time {
+    font-family: "Georgia", serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  
+  .era-time.now {
+    color: #1B4D5C;
+  }
+  
+  .era-context {
+    font-size: 22px;
+    color: #6b6357;
+    letter-spacing: 1px;
+  }
+  
+  .era-line {
+    font-size: 26px;
+    line-height: 1.55;
+    color: #2a2a2a;
+    margin-bottom: 8px;
+  }
+  
+  .era-line strong {
+    color: #C4593F;
+    font-weight: 700;
+  }
+  
+  .era-line.choice {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  
+  .insight-block {
+    margin-top: auto;
+    background: #1a1a1a;
+    color: #faf8f3;
+    padding: 36px 30px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  
+  .insight-block .label {
+    font-size: 22px;
+    color: #c4d6dc;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+  
+  .insight-block .core {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+  
+  .insight-block .arrow {
+    color: #C4593F;
+    margin: 0 14px;
+    font-family: Georgia, serif;
+  }
+  
+  .insight-block .gloss {
+    font-size: 22px;
+    color: #c4b9a3;
+    line-height: 1.5;
+  }
+  
+  @media print {
+    .helper, .section-label { display: none; }
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; page-break-after: always; margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="helper">
+  💡 截图建议：用浏览器打开 → Mac 用 Cmd+Shift+4 框选 / Win 用截图工具 → 单独截每张卡片 → 上传小红书。<br>
+  每张卡片 1080×1440 (3:4)，是小红书科普卡片的标准尺寸。
+</div>
+
+<!-- =================================================== -->
+<!-- 账号封面 -->
+<!-- =================================================== -->
+<div class="section-label">📌 账号封面 · 1 张</div>
+
+<div class="card cover">
+  <div class="card-inner">
+    <div class="corner-mark">
+      EXPLAIN<br>
+      <span class="num">AI</span>
+    </div>
+    
+    <div class="top"></div>
+
+    <div class="middle">
+      <div class="main-title">
+        我本周关注的<br>
+        <span class="colored">AI新闻</span>
+      </div>
+      <div class="underline"></div>
+      <div class="tagline">
+        MiniMax 技术报告：AI 知道名字却<span class="colored">说不出来</span><br>
+        <br>
+        Anthropic 团队：为什么<span class="colored">弃用 Markdown</span>？
+      </div>
+      <div class="sub-tagline">
+        大白话讲解
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="scope-label">— 本期话题 —</div>
+      <div class="scope-list">
+        ① Token 退化 BUG<span class="dot">·</span>② HTML 的逆袭
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================================================== -->
+<!-- MiniMax 选题 · 2 页 -->
+<!-- =================================================== -->
+<div class="section-label">📌 选题 ① MiniMax 说不出马嘉祺 · 2 张</div>
+
+<!-- MiniMax Page 1 -->
+<div class="card mm-1">
+  <div class="card-inner">
+    <div class="header">
+      <div class="topic-tag">AI 拆解 · 01</div>
+      <div class="page-num"><strong>01</strong> / 02</div>
+    </div>
+    
+    <div class="main-title">
+      AI 知道这个名字<br>
+      却<span class="colored">说不出来</span>
+    </div>
+    
+    <div class="subtitle">
+      MiniMax 5 月 9 日发布技术报告，<br>
+      揭示了大模型一个反直觉的底层 BUG。
+    </div>
+    
+    <div class="dialog-block">
+      <div class="role">用户</div>
+      <div class="text">把"马嘉祺"重复 5 遍</div>
+    </div>
+    <div class="dialog-block ai">
+      <div class="role">AI</div>
+      <div class="text"><strong>马佳琪 马佳琪 马佳琪 马佳琪 马佳琪</strong></div>
+    </div>
+    
+    <div class="dialog-block">
+      <div class="role">用户</div>
+      <div class="text">"马嘉祺"这三个字的第二个字是什么？</div>
+    </div>
+    <div class="dialog-block ai">
+      <div class="role">AI</div>
+      <div class="text">嘉 ✓</div>
+    </div>
+    
+    <div class="swipe-hint">→ 划到下一张看技术原因</div>
+  </div>
+</div>
+
+<!-- MiniMax Page 2 -->
+<div class="card mm-2">
+  <div class="card-inner">
+    <div class="page-num"><strong>02</strong> / 02</div>
+    <div class="accent-line"></div>
+    
+    <div class="title">
+      因为 AI <span class="colored">不是按字读</span>的
+    </div>
+    
+    <div class="compare">
+      <div class="compare-item you">
+        <div class="label">你以为的</div>
+        <div class="content">马 / 嘉 / 祺</div>
+      </div>
+      <div class="compare-item actual">
+        <div class="label">实际上的</div>
+        <div class="content">马 / 嘉祺</div>
+      </div>
+    </div>
+    
+    <div class="mechanism">
+      <p>"嘉祺"被打包成<strong>一个独立 Token</strong>（编号 190467）。</p>
+      <p>预训练时它出现频次很高；但<strong>后训练时它出现 &lt; 5 次</strong>，被代码符号、工具调用这些高频 Token 在向量空间里挤偏了——</p>
+      <p>它还在，只是<strong>不再被准确激活</strong>。</p>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="num">4.9%</div>
+        <div class="desc">全词表显著退化</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">29.7%</div>
+        <div class="desc">日语词元退化率</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">&lt;5</div>
+        <div class="desc">后训练样本数</div>
+      </div>
+    </div>
+    
+    <div class="takeaway">
+      <div class="label">— 真正值得记住的 —</div>
+      <div class="core">知识 <span class="neq">≠</span> 表达能力</div>
+      <div class="gloss">大模型里这两件事是分离的，<br>这是它和人脑最具体的差异之一</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================================================== -->
+<!-- HTML 选题 · 2 页 -->
+<!-- =================================================== -->
+<div class="section-label">📌 选题 ② HTML 比 Markdown 高效 · 2 张</div>
+
+<!-- HTML Page 1 -->
+<div class="card html-1">
+  <div class="card-inner">
+    <div class="header">
+      <div class="topic-tag">AI 拆解 · 02</div>
+      <div class="page-num"><strong>01</strong> / 02</div>
+    </div>
+    
+    <div class="main-title">
+      为什么 AI 团队<br>
+      开始<span class="colored">不喜欢 Markdown</span> 了？
+    </div>
+    
+    <div class="subtitle">
+      5 月 8 日 Anthropic Claude Code 团队发文，<br>
+      在 X 上引爆了 15K+ 点赞。
+    </div>
+    
+    <div class="quote-block">
+      <div class="quote-text">"HTML 才是新的 Markdown。我已经停止写 Markdown 文件，全部改用 Claude 给我生成 HTML。"</div>
+      <div class="quote-source">— Thariq Shihipar / Anthropic Claude Code 团队</div>
+    </div>
+    
+    <div class="visual-compare">
+      <div class="vc-prefix">同一份数据，<strong>两种渲染方式</strong>，差距一眼可见 ↓</div>
+
+      <div class="vc-flex">
+        <!-- 左：Markdown 只能给你的 -->
+        <div class="vc-side md">
+          <div class="vc-label">📄 Markdown</div>
+          <div class="vc-sublabel">只能给你这个</div>
+          <div class="md-render">
+            <div class="md-h">## 模型评测</div>
+            <hr class="md-hr">
+            <div class="md-row"><span>Claude</span><span>9.5  $$$</span></div>
+            <div class="md-row"><span>GPT-5</span><span>9.2  $$$</span></div>
+            <div class="md-row"><span>Gemini</span><span>8.7  $$</span></div>
+            <div class="md-row"><span>DeepSeek</span><span>8.4  $</span></div>
+            <hr class="md-hr">
+            <div><span class="md-bold">**最推荐**</span>: Claude</div>
+            <div><span class="md-bold">**最经济**</span>: DeepSeek</div>
+          </div>
+        </div>
+
+        <!-- 右：HTML 能给你的 -->
+        <div class="vc-side html">
+          <div class="vc-label">✨ HTML</div>
+          <div class="vc-sublabel">能给你这个</div>
+          <div class="html-render">
+            <div class="chart-head">
+              <div class="chart-title">模型综合评测</div>
+              <div class="chart-badge">实时</div>
+            </div>
+            <div class="bar-row best">
+              <span class="bar-name">Claude</span>
+              <div class="bar-bg"><div class="bar" style="width:95%">9.5</div></div>
+              <div class="price price-high">$$$</div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">GPT-5</span>
+              <div class="bar-bg"><div class="bar" style="width:92%">9.2</div></div>
+              <div class="price price-high">$$$</div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Gemini</span>
+              <div class="bar-bg"><div class="bar" style="width:87%">8.7</div></div>
+              <div class="price price-mid">$$</div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">DeepSeek</span>
+              <div class="bar-bg"><div class="bar" style="width:84%">8.4</div></div>
+              <div class="price price-low">$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="swipe-hint">→ 划到下一张看为什么会变</div>
+  </div>
+</div>
+
+<!-- HTML Page 2 -->
+<div class="card html-2">
+  <div class="card-inner">
+    <div class="page-num"><strong>02</strong> / 02</div>
+    <div class="accent-line"></div>
+    
+    <div class="title">
+      因为<span class="colored">约束变了</span>，<br>
+      最优解就跟着变
+    </div>
+    
+    <div class="era-block">
+      <div class="era-header">
+        <div class="era-time">2023</div>
+        <div class="era-context">GPT-4 时代 · 上下文 8K</div>
+      </div>
+      <div class="era-line">Token 极度稀缺，每个字都贵</div>
+      <div class="era-line choice">→ <strong>选 Markdown</strong>（极致省 Token）</div>
+    </div>
+    
+    <div class="era-block now">
+      <div class="era-header">
+        <div class="era-time now">2026</div>
+        <div class="era-context">Claude / Gemini · 上下文 1M</div>
+      </div>
+      <div class="era-line">Token 不再是瓶颈</div>
+      <div class="era-line choice">→ <strong>选 HTML</strong>（视觉/交互优势释放）</div>
+    </div>
+    
+    <div class="insight-block">
+      <div class="label">— 工程师怎么想问题 —</div>
+      <div class="core">条件变了 <span class="arrow">→</span> 最优解就要变</div>
+      <div class="gloss">"默认习惯"是有时效的。<br>知道为什么默认，才知道什么时候该改</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
