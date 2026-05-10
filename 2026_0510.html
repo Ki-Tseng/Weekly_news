@@ -77,7 +77,7 @@
     justify-content: space-between;
     align-items: center;
   }
-  
+
   .helper {
     max-width: 1080px;
     margin: 0 auto 30px;
@@ -121,7 +121,7 @@
   
   .cover .corner-mark {
     position: absolute;
-    top: 100px;
+    top: 130px;
     right: 90px;
     font-family: "Georgia", serif;
     font-size: 22px;
@@ -867,35 +867,35 @@
       <div class="topic-tag">AI 拆解 · 01</div>
       <div class="page-num"><strong>01</strong> / 02</div>
     </div>
-    
+
     <div class="main-title">
       AI 知道这个名字<br>
       却<span class="colored">说不出来</span>
     </div>
-    
+
     <div class="subtitle">
       MiniMax 5 月 9 日发布技术报告，<br>
       揭示了大模型一个反直觉的底层 BUG。
     </div>
-    
+
     <div class="dialog-block">
       <div class="role">用户</div>
-      <div class="text">把"马嘉祺"重复 5 遍</div>
+      <div class="text">把"张嘉琪"重复 5 遍</div>
     </div>
     <div class="dialog-block ai">
       <div class="role">AI</div>
-      <div class="text"><strong>马佳琪 马佳琪 马佳琪 马佳琪 马佳琪</strong></div>
+      <div class="text"><strong>张佳琪 张佳琪 张佳琪 张佳琪 张佳琪</strong></div>
     </div>
-    
+
     <div class="dialog-block">
       <div class="role">用户</div>
-      <div class="text">"马嘉祺"这三个字的第二个字是什么？</div>
+      <div class="text">"张嘉琪"这三个字的第二个字是什么？</div>
     </div>
     <div class="dialog-block ai">
       <div class="role">AI</div>
       <div class="text">嘉 ✓</div>
     </div>
-    
+
     <div class="swipe-hint">→ 划到下一张看技术原因</div>
   </div>
 </div>
@@ -905,24 +905,24 @@
   <div class="card-inner">
     <div class="page-num"><strong>02</strong> / 02</div>
     <div class="accent-line"></div>
-    
+
     <div class="title">
       因为 AI <span class="colored">不是按字读</span>的
     </div>
-    
+
     <div class="compare">
       <div class="compare-item you">
         <div class="label">你以为的</div>
-        <div class="content">马 / 嘉 / 祺</div>
+        <div class="content">张 / 嘉 / 琪</div>
       </div>
       <div class="compare-item actual">
         <div class="label">实际上的</div>
-        <div class="content">马 / 嘉祺</div>
+        <div class="content">张 / 嘉琪</div>
       </div>
     </div>
-    
+
     <div class="mechanism">
-      <p>"嘉祺"被打包成<strong>一个独立 Token</strong>（编号 190467）。</p>
+      <p>"嘉琪"被打包成<strong>一个独立 Token</strong>（编号 190467）。</p>
       <p>预训练时它出现频次很高；但<strong>后训练时它出现 &lt; 5 次</strong>，被代码符号、工具调用这些高频 Token 在向量空间里挤偏了——</p>
       <p>它还在，只是<strong>不再被准确激活</strong>。</p>
     </div>
